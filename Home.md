@@ -55,11 +55,12 @@ APPLICATION_START_TIME, a constant indicating when the application began to run.
 The core object in Wrest is the Application Object. Applications take requests, perform operations, and give a response. Wrest is designed to be highly flexible, so any given instance could range from being a single massive Application that handles everything to an array of simple Applications working together to provide discreet services that can be aggregated. Applications have a Name, Configuration Environment, and Configuration File. The name determines which object in the Application Path is instantiated to run the application. The Configuration Environment (e.g. production, development, etc.) determines which section of the Configuration File to use.
 
 By default, Applications will (before processing the request):
-1.  initiate Kickstart (universal startup tasks), then 
-2.  load the specified section from the Configuration File, 
-3.  initialize debugging/error handling, and also 
-4.  load any Application Plug-ins, finally
-5.  running a Bootstrap (mode specific tasks). 
+
+1. initiate Kickstart (universal startup tasks), then 
+2. load the specified section from the Configuration File, 
+3. initialize debugging/error handling, and also 
+4. load any Application Plug-ins, finally
+5. running a Bootstrap (mode specific tasks). 
 
 This behavior can be overridden in the application class.
 
