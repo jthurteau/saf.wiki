@@ -24,7 +24,7 @@ The main PHP file loaded for all access to a given application. Placed in the pu
 
 ### Router Pages
 
-These files define additional entry points into the application (primarily when using Apache Multi-views). Each router page (.php file) should defined a ROUTER_NAME constant and then include the Index Page. It is not recommended to do **anything else** in the Router Page. The ROUTER_NAME can be used by the Application (normally using the Application_Plugin_Router class) to direct the request to a specific Controller.
+These files define additional entry points into the application (primarily when using Apache Multi-views). Each router page (.php file) should defined a ROUTER_NAME constant and then include the Index Page. It is not recommended to do **anything else** in the Router Page. The ROUTER_NAME can be used by the Application (normally using the Application_Plugin_Router class) to direct the request to a specific Controller (in the case of an MVC system, or more generically short-cut behavior in some way to simplify the structure of requests).
 
 ## Dot File
 
@@ -68,7 +68,7 @@ By default, Applications will (before processing the request):
 
 This behavior can be overridden in the application class.
 
-Application objects have ::load(), ::start(), and ::run() methods. Generally speaking, in normal execution you should call ::load() and then optionally ::start() and the Bootstrap should call ::run(). There are cases in Unit Testing where calling an application's ::run() method directly is appropriate.
+Application(s) have (static)::load(), start(), and (abstract)->run() methods. Generally speaking, in normal execution you should call ::load() and then optionally start() and the Bootstrap should call the application's run() method. There are cases in Unit Testing where calling an application's run() method directly is appropriate.
 
 ### Kickstart
 
