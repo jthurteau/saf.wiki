@@ -96,7 +96,7 @@ Applications can be configured to load zero or more Application Plugins as neede
 
 ## Application Plugins
 
-### Routing
+### Routing (including MVC)
 
 ### Database Management
 
