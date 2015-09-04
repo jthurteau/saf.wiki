@@ -48,7 +48,7 @@ LIB_PATH, a constant defining where library files are found (by default). Autolo
 
 APPLICATION_START_TIME, a constant indicating when the application began to run. It may be declared any time before Kickstart, otherwise the Kickstart process will define it. Used to determine execution time for logging purposes.
 
-## Patterns
+## Core Patterns
 
 ### Application
 
@@ -78,3 +78,27 @@ The Bootstrap Class is an object for handling startup tasks for an Application's
 The Bootstrap handles execution termination when appropriate. By default this means the first Bootstrap will register itself as the "Root Strap", and any subsequent Bootstraps will return the Application's response while the Root Strap will terminate PHP execution.
 
 ### Debug
+
+The Debug static utility class is designed to handle debugging and error handling needs. It can work with other plug-ins to extend the base behavior (such as adding logging), and is highly configurable (and optional).
+
+### Config
+
+The Config static utility class is designed to help load and parse configuration information for the Application. By default this is handled in an XML file, but other formats will be supported (e.g. ini, JSON, DB, etc.). The Configuration for any given application is a map of values, used to control basic behavior and is defined in a hierarchical environment so that the default (usually "production") behavior is defined first, and then any changes for that behavior in other environments (e.g. "development") define only what differs from that default.
+
+### Plugin
+
+Applications can be configured to load zero or more Application Plugins as needed, these are features that might be core to many applications, but not universally so, including: Database Management, Logging, Routing, and more.
+
+## Application Plugins
+
+### Routing
+
+### Database Management
+
+### Logging
+
+## Sessions
+
+Sessions are a PHP feature specific to the HTTP mode. As such, they are handled by the HTTP Bootstrap (and not the Commandline Bootstrap). Applications that use sessions can expect to be given the Session as part of the Request from the Bootstrap. To preserve insulation (i.e. make Unit Testing and multi-application systems reliable) it is recommended that Applications use the Session Object from the Request (extending your own as needed) and not use native Session methods directly. 
+
+A Request with a NULL Session Object (also recommended is the ::sessionAvailable() method), indicates that Session functionality is not available in the current environmental mode.
