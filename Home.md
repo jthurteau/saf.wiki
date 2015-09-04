@@ -1,0 +1,70 @@
+
+
+# How To
+
+# What Is
+
+## Pages
+
+### Index Page
+
+The main PHP file loaded for all access to a given application. Placed in the public path. Depending on how your web server is configured to route/rewrite request URLs, you may have zero or more _Router Pages_ all including the Index Page.
+
+### Router Page
+
+## Dot File
+
+Any file beginning with a period (.) is a "dot file". Some constants can be stored and loaded from dot files using Saf_Kickstart::defineLoad()
+
+## Localize File
+
+As a convention, it is recommended to put any quirky accommodations that must be made to the local environment into a single localize.php file at the root of the public path. These files should not be pushed out to public distros.
+
+## Constants
+
+### Install Path
+
+INSTALL_PATH, a constant defining the fully qualified local path to the installation of the application. There should be a /application and /library folder inside the install path. If no _Public Path_ is specified, it is assumed that /public is also a folder directly in install path.
+
+### Public Path
+
+PUBLIC_PATH, a constant defining where the public files for the application are held.
+
+### Library Path
+
+LIB_PATH, a constant defining where library files are found (by default). Autoloading includes LIB_PATH as on of the places to automatically look for files.
+
+### Start Time
+
+APPLICATION_START_TIME, a constant indicating when the application began to run. It may be declared any time before Kickstart, otherwise the Kickstart process will define it. Used to determine execution time for logging purposes.
+
+## Patterns
+
+### Application
+
+The core object in Wrest is the Application Object. Applications take requests, perform operations, and give a response. Wrest is designed to be highly flexible, so any given instance could range from being a single massive Application that handles everything to an array of simple Applications working together to provide discreet services that can be aggregated. Applications have a Name, Configuration Environment, and Configuration File. The name determines which object in the Application Path is instantiated to run the application. The Configuration Environment (e.g. production, development, etc.) determines which section of the Configuration File to use.
+
+By default, Applications will (before processing the request):
+1.  initiate Kickstart (universal startup tasks), then 
+2.  load the specified section from the Configuration File, 
+3.  initialize debugging/error handling, and also 
+4.  load any Application Plug-ins, finally
+5.  running a Bootstrap (mode specific tasks). 
+
+This behavior can be overridden in the application class.
+
+Application objects have ::load(), ::start(), and ::run() methods. Generally speaking, in normal execution you should call ::load() and then optionally ::start() and the Bootstrap should call ::run(). There are cases in Unit Testing where calling an application's ::run() method directly is appropriate.
+
+### Kickstart
+
+The Kickstart Class is a static utility class for handling any startup tasks that are considered "universal" (needed regardless of the application's mode of execution, e.g. HTTP or command line). It handles instantiation of environmental (global) constants and auto-loading. It can, in some cases based on environmental constants, initialize Debugging.
+
+In any given application execution, Kickstart may only be run (using the Kickstart::go() method) once.
+
+### Bootstrap
+
+The Bootstrap Class is an object for handling startup tasks for an Application's chosen mode of execution (e.g. HTTP or command line). Bootstraps help insulate the Application from direct access to the PHP environment to provide better Unit Testing facilities and reliable multi-application systems. They also abstract the Application's operations from the particulars of the mode of execution so the same application can easily handle requests in multiple modes. The Bootstrap formulates the Request to provide the Application, and handle the Response. 
+
+The Bootstrap handles execution termination when appropriate. By default this means the first Bootstrap will register itself as the "Root Strap", and any subsequent Bootstraps will return the Application's response while the Root Strap will terminate PHP execution.
+
+### Debug
