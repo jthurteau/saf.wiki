@@ -1,8 +1,16 @@
-
+WReST is a specification for handling large and small application development using the Structured Authoring Framework. PHP is a great language, programming with it shouldn't be hard! SAF is designed to me a minimally invasive, maximally empowering application framework. WReST is a template for how to get the most out of SAF.
 
 # How To
 
-# What Is
+1. Put the files in an Installation Path (ideally not web accessible).
+2. Setup a document root or mapping (e.g. in Apache) into the Public Path.
+3. Create any needed Dot Files, and/or a Localization File.
+4. Extend the Application class with your own run() method.
+5. Setup a Configuration File.
+6. Use only the components you need, extend existing facilities when it makes sense, roll your own when you want.
+7. ReST!
+
+# What Is...
 
 ## Pages
 
@@ -10,7 +18,9 @@
 
 The main PHP file loaded for all access to a given application. Placed in the public path. Depending on how your web server is configured to route/rewrite request URLs, you may have zero or more _Router Pages_ all including the Index Page.
 
-### Router Page
+### Router Pages
+
+These files define additional entry points into the application (primarily when using Apache Multi-views). Each router page (.php file) should defined a ROUTER_NAME constant and then include the Index Page. It is not recommended to do **anything else** in the Router Page. The ROUTER_NAME can be used by the Application (normally using the Application_Plugin_Router class) to direct the request to a specific Controller.
 
 ## Dot File
 
