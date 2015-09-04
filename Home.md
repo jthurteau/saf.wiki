@@ -24,7 +24,7 @@ These files define additional entry points into the application (primarily when 
 
 ## Dot File
 
-Any file beginning with a period (.) is a "dot file". Some constants can be stored and loaded from dot files using Saf_Kickstart::defineLoad()
+Any file beginning with a period (.) is a "dot file". Some constants can be stored and loaded from dot files using kickstart::defineLoad()
 
 ## Localize File
 
