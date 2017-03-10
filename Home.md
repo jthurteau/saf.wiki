@@ -1,6 +1,6 @@
-WReST is a specification for handling large and small application development using the Structured Authoring Framework. PHP is a great language, programming with it shouldn't be hard! SAF is designed to me a minimally invasive, maximally empowering application framework. WReST is a template for how to get the most out of SAF.
+This code is a cross framework toolkit. It is currently aimed at boot strapping projects that are not yet on a Framework, and providing some stable middle-ware for applications I'm planning to move from Zend to Laravel. 
 
-The primary purpose of WReST/SAF is to provide a powerful, but low-barrier entry into PHP application development. Initially Zend Framework was a decent option for this but over time has grown into a more unwieldy, enterprisey, tool-reliant solution. It is powerful but not low-barrier (or well documented).
+SAF is designed to be a minimally invasive, low-barrier entry into PHP application development. Initially Zend Framework was a decent option for this but over time has grown into a more unwieldy, enterprisey, tool-reliant solution. It is powerful but not low-barrier (or well documented).
 
 SAF provides many of the same core functions for quickly putting together an application, but sticking to and better supporting a "use only what you need" philosophy.
 
